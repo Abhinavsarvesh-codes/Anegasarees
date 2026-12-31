@@ -583,6 +583,163 @@
       flex-shrink: 0;
     }
 
+
+    /* LATEST SOCIAL MEDIA UPDATES */
+    .social-feed-section {
+      padding: 78px 8%;
+      background: white;
+    }
+    .social-feed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .social-feed-card {
+      overflow: hidden;
+      background: var(--light-blue);
+      border: 1px solid #e5e9f5;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(16,40,109,.07);
+    }
+    .social-feed-media {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: var(--blue-dark);
+      object-fit: cover;
+    }
+    .social-feed-card.instagram .social-feed-media {
+      aspect-ratio: 9 / 16;
+      max-height: 520px;
+    }
+    .social-feed-copy { padding: 20px 22px 23px; }
+    .social-feed-copy .review-label { margin-bottom: 8px; }
+    .social-feed-copy h3 {
+      color: var(--blue);
+      font: 600 23px/1.3 var(--serif);
+    }
+    .social-feed-copy p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .social-feed-link {
+      display: inline-flex;
+      margin-top: 14px;
+      padding: 10px 16px;
+      background: var(--blue);
+      color: white;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .social-feed-status {
+      max-width: 800px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* SOCIAL MEDIA POPUP */
+    .social-popup[hidden] { display: none !important; }
+    .social-popup {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .social-popup-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 18, 48, .72);
+    }
+    .social-popup-panel {
+      position: relative;
+      z-index: 1;
+      width: min(920px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 70px #0005;
+    }
+    .social-popup-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .social-popup-top h2 {
+      color: var(--blue-dark);
+      font: 500 clamp(25px, 4vw, 36px)/1.2 var(--serif);
+    }
+    .social-popup-top h2 em { color: var(--orange); }
+    .social-popup-close {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--light-blue);
+      color: var(--blue);
+      font-size: 25px;
+      cursor: pointer;
+    }
+    .social-popup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .social-popup-item {
+      overflow: hidden;
+      border: 1px solid #e5e9f5;
+      border-radius: 10px;
+      background: var(--light-blue);
+    }
+    .social-popup-item video,
+    .social-popup-item iframe,
+    .social-popup-item img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: var(--blue-dark);
+      object-fit: cover;
+    }
+    .social-popup-item.instagram video,
+    .social-popup-item.instagram iframe,
+    .social-popup-item.instagram img {
+      aspect-ratio: 9 / 16;
+      max-height: 360px;
+    }
+    .social-popup-item div { padding: 13px 15px 16px; }
+    .social-popup-item strong {
+      display: block;
+      color: var(--blue);
+      font: 600 18px/1.3 var(--serif);
+    }
+    .social-popup-item a {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    @media (max-width: 700px) {
+      .social-feed-section { padding: 58px 6%; }
+      .social-feed-grid, .social-popup-grid { grid-template-columns: 1fr; }
+      .social-popup-panel { padding: 20px; }
+    }
+
     /* CUSTOMER REVIEWS */
 
     .customer-reviews {
@@ -1553,6 +1710,20 @@
       </div>
     </section>
 
+
+    <!-- LATEST YOUTUBE VIDEO AND INSTAGRAM REEL -->
+    <section class="social-feed-section" id="latest-social">
+      <div class="reviews-heading">
+        <p class="eyebrow">Follow Our Latest Updates</p>
+        <h2>Latest from <em>Anega Sarees.</em></h2>
+        <p>Watch our newest YouTube video and Instagram Reel.</p>
+      </div>
+      <p class="social-feed-status" id="socialFeedStatus">
+        Latest videos and Reels will appear here.
+      </p>
+      <div class="social-feed-grid" id="socialFeedGrid" aria-live="polite"></div>
+    </section>
+
     <!-- CUSTOMER REVIEWS AND BUSINESS VIDEOS -->
 
     <section class="customer-reviews" id="customer-reviews">
@@ -1823,6 +1994,24 @@
 
   </main>
 
+
+  <!-- LATEST SOCIAL MEDIA POPUP -->
+  <div class="social-popup" id="socialPopup" hidden>
+    <div class="social-popup-backdrop" data-close-social-popup></div>
+    <section class="social-popup-panel" role="dialog" aria-modal="true"
+             aria-labelledby="socialPopupTitle">
+      <div class="social-popup-top">
+        <div>
+          <p class="eyebrow">Fresh from our social channels</p>
+          <h2 id="socialPopupTitle">See what's <em>new.</em></h2>
+        </div>
+        <button class="social-popup-close" type="button"
+                aria-label="Close popup" data-close-social-popup>×</button>
+      </div>
+      <div class="social-popup-grid" id="socialPopupGrid"></div>
+    </section>
+  </div>
+
   <!-- FOOTER -->
 
   <footer>
@@ -2045,6 +2234,125 @@
       document.body.appendChild(script);
 
     }
+
+
+    // ========================================
+    // LATEST YOUTUBE VIDEO + INSTAGRAM REEL
+    // The scheduled GitHub Action refreshes social-feed.json.
+    // ========================================
+    const SOCIAL_FEED_URL = "social-feed.json";
+
+    function escapeSocialText(value) {
+      return String(value || "").replace(/[&<>"']/g, function(char) {
+        return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char];
+      });
+    }
+
+    function makeSocialCard(platform, item, compact) {
+      if (!item || !item.url) return "";
+      const title = escapeSocialText(item.title || (platform === "youtube" ? "Latest YouTube video" : "Latest Instagram Reel"));
+      const link = escapeSocialText(item.url);
+      const label = platform === "youtube" ? "LATEST ON YOUTUBE" : "LATEST ON INSTAGRAM";
+      let media = "";
+      if (platform === "youtube" && item.id) {
+        media = '<iframe class="social-feed-media" src="https://www.youtube-nocookie.com/embed/' +
+          encodeURIComponent(item.id) +
+          '" title="' + title + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+      } else if (platform === "instagram" && item.mediaType === "VIDEO" && item.mediaUrl) {
+        media = '<video class="social-feed-media" controls playsinline preload="none" poster="' +
+          escapeSocialText(item.thumbnailUrl || "") + '"><source src="' +
+          escapeSocialText(item.mediaUrl) + '" type="video/mp4"></video>';
+      } else if (item.thumbnailUrl) {
+        media = '<a href="' + link + '" target="_blank" rel="noopener noreferrer"><img class="social-feed-media" src="' +
+          escapeSocialText(item.thumbnailUrl) + '" alt="' + title + '" loading="lazy"></a>';
+      } else {
+        media = '<a class="social-feed-media" href="' + link + '" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;color:white">View latest post ↗</a>';
+      }
+
+      if (compact) {
+        return '<article class="social-popup-item ' + platform + '">' + media +
+          '<div><strong>' + title + '</strong><a href="' + link +
+          '" target="_blank" rel="noopener noreferrer">OPEN ON ' +
+          (platform === "youtube" ? "YOUTUBE" : "INSTAGRAM") + ' ↗</a></div></article>';
+      }
+
+      const description = platform === "instagram" && item.caption
+        ? '<p>' + escapeSocialText(item.caption).slice(0, 180) + '</p>'
+        : '<p>Watch the latest update from Anega Sarees.</p>';
+      return '<article class="social-feed-card ' + platform + '">' + media +
+        '<div class="social-feed-copy"><span class="review-label">' + label +
+        '</span><h3>' + title + '</h3>' + description +
+        '<a class="social-feed-link" href="' + link +
+        '" target="_blank" rel="noopener noreferrer">WATCH NOW ↗</a></div></article>';
+    }
+
+    async function loadSocialFeed() {
+      const grid = document.getElementById("socialFeedGrid");
+      const status = document.getElementById("socialFeedStatus");
+      if (!grid || !status) return;
+
+      try {
+        const response = await fetch(SOCIAL_FEED_URL + "?v=" + Date.now(), {cache: "no-store"});
+        if (!response.ok) throw new Error("Social feed is not available");
+        const feed = await response.json();
+        const cards = [
+          makeSocialCard("youtube", feed.youtube, false),
+          makeSocialCard("instagram", feed.instagram, false)
+        ].filter(Boolean);
+        grid.innerHTML = cards.join("");
+        status.textContent = cards.length
+          ? "Automatically refreshed social updates from our official channels."
+          : "Follow Anega Sarees on YouTube and Instagram for our latest updates.";
+        const popupGrid = document.getElementById("socialPopupGrid");
+        if (popupGrid) {
+          popupGrid.innerHTML = [
+            makeSocialCard("youtube", feed.youtube, true),
+            makeSocialCard("instagram", feed.instagram, true)
+          ].filter(Boolean).join("");
+        }
+        if (cards.length) scheduleSocialPopup();
+      } catch (error) {
+        status.textContent = "Follow our latest updates on YouTube and Instagram.";
+        grid.innerHTML =
+          '<article class="social-feed-card"><div class="social-feed-copy"><span class="review-label">YOUTUBE</span><h3>Anega Sarees</h3><p>Watch our latest videos on our official channel.</p><a class="social-feed-link" href="https://youtube.com/@anegasarees" target="_blank" rel="noopener noreferrer">VISIT YOUTUBE ↗</a></div></article>' +
+          '<article class="social-feed-card"><div class="social-feed-copy"><span class="review-label">INSTAGRAM</span><h3>@anegatex</h3><p>Explore our latest saree Reels and updates.</p><a class="social-feed-link" href="https://www.instagram.com/anegatex/" target="_blank" rel="noopener noreferrer">VISIT INSTAGRAM ↗</a></div></article>';
+      }
+    }
+
+    function scheduleSocialPopup() {
+      const popup = document.getElementById("socialPopup");
+      if (!popup) return;
+      let dismissedUntil = 0;
+      try {
+        dismissedUntil = Number(localStorage.getItem("anega_social_popup_dismissed_until") || 0);
+      } catch (error) {}
+      if (Date.now() < dismissedUntil) return;
+      window.setTimeout(function() {
+        if (popup.dataset.opened === "yes") return;
+        popup.hidden = false;
+        popup.dataset.opened = "yes";
+        document.body.style.overflow = "hidden";
+      }, 9000);
+    }
+
+    function closeSocialPopup() {
+      const popup = document.getElementById("socialPopup");
+      if (!popup) return;
+      popup.hidden = true;
+      document.body.style.overflow = "";
+      try {
+        localStorage.setItem("anega_social_popup_dismissed_until", String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+      } catch (error) {}
+    }
+
+    document.querySelectorAll("[data-close-social-popup]").forEach(function(element) {
+      element.addEventListener("click", closeSocialPopup);
+    });
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closeSocialPopup();
+    });
+
+    loadSocialFeed();
 
     loadVisitorCount();
 
