@@ -615,6 +615,14 @@
       aspect-ratio: 9 / 16;
       max-height: 520px;
     }
+    /* YouTube Shorts use a vertical 9:16 frame, like Instagram Reels. */
+    .social-feed-card.youtube .social-feed-media {
+      width: min(100%, 292px);
+      aspect-ratio: 9 / 16;
+      max-height: 520px;
+      margin-inline: auto;
+      object-fit: contain;
+    }
     .social-feed-copy { padding: 20px 22px 23px; }
     .social-feed-copy .review-label { margin-bottom: 8px; }
     .social-feed-copy h3 {
@@ -720,6 +728,13 @@
     .social-popup-item.instagram img {
       aspect-ratio: 9 / 16;
       max-height: 360px;
+    }
+    .social-popup-item.youtube iframe {
+      width: min(100%, 203px);
+      aspect-ratio: 9 / 16;
+      max-height: 360px;
+      margin-inline: auto;
+      object-fit: contain;
     }
     .social-popup-item div { padding: 13px 15px 16px; }
     .social-popup-item strong {
